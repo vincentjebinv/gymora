@@ -1,0 +1,13 @@
+{% extends 'base_auth.html' %}
+{% block title %}Something went wrong{% endblock %}
+{% block auth_content %}
+<div class="error-page">
+  <div class="auth__brand"><i class="bi bi-lightning-charge-fill" aria-hidden="true"></i> GYMORA</div>
+  <div class="card">
+    <div class="error-page__code">500</div>
+    <h1><i class="bi bi-exclamation-triangle" aria-hidden="true"></i> Something went wrong</h1>
+    <p class="text-muted">An unexpected error occurred on our side. Please try again in a moment.</p>
+    <a class="btn btn--primary" href="{{ request.referrer or '/' }}">Go back</a>
+  </div>
+</div>
+{% endblock %}

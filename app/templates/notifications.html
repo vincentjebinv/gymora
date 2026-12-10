@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-head"><div class="text-muted">{{ unread_notifications }} unread</div>
+  <div class="head-actions">{% if unread_notifications %}<button class="btn btn--ghost" data-read-all-url="{{ url_for('core.api_read_all') }}">Mark all as read</button>{% endif %}</div></div>
+<section class="card">
+  {% if items %}
+  <ul class="notif-list">
+    {% for n in items %}
+    <li class="notif {{ '' if n.is_read else 'is-unread' }}" id="notif-{{ n.id }}">
+      <span class="notif__icon"><i class="bi {{ {'expiry':'bi-hourglass-split','payment':'bi-credit-card','workout':'bi-activity','maintenance':'bi-wrench-adjustable','membership':'bi-card-checklist'}.get(n.kind, 'bi-bell') }}" aria-hidden="true"></i></span>
+      <div class="notif__body">
+        <strong>{{ n.title }}</strong>{% if not n.is_read %} <span class="badge badge--warning">New</span>{% endif %}
+        <p>{{ n.message }}</p>
+        <small class="text-muted">{{ n.created_at|fmtdt }}{% if n.url %} · <a href="{{ n.url }}">View details</a>{% endif %}</small>
+      </div>
+      {% if not n.is_read %}<button class="btn btn--sm btn--ghost" data-read-url="{{ url_for('core.api_read', nid=n.id) }}" data-target="notif-{{ n.id }}">Mark read</button>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <div class="empty"><i class="bi bi-bell-slash" aria-hidden="true"></i><h3>No notifications</h3><p>Membership, payment, workout and equipment updates will appear here.</p></div>
+  {% endif %}
+</section>
+{% endblock %}

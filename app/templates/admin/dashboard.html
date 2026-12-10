@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% from 'components/macros.html' import stat_card, status_badge %}
+{% block content %}
+{% if pending_trainers %}<div class="alert alert--warning" role="status"><i class="bi bi-person-plus" aria-hidden="true"></i><span>{{ pending_trainers }} trainer application(s) waiting for approval. <a href="{{ url_for('admin.trainers', status='PENDING') }}">Review now</a></span></div>{% endif %}
+<div class="grid grid--stats section">
+  {% for label, value, icon, tone in stats %}{{ stat_card(label, value, icon, tone) }}{% endfor %}
+</div>
+
+<div class="grid grid--3 section">
+  <section class="card"><div class="card__head"><h2>Membership growth</h2></div><div class="chart-box"><canvas data-chart-url="{{ url_for('admin.api_dashboard') }}" data-chart-key="growth" data-chart-type="line" role="img" aria-label="Membership growth chart"></canvas></div></section>
+  <section class="card"><div class="card__head"><h2>Monthly revenue</h2></div><div class="chart-box"><canvas data-chart-url="{{ url_for('admin.api_dashboard') }}" data-chart-key="revenue" data-chart-type="bar" role="img" aria-label="Monthly revenue chart"></canvas></div></section>
+  <section class="card"><div class="card__head"><h2>Attendance (7 days)</h2></div><div class="chart-box"><canvas data-chart-url="{{ url_for('admin.api_dashboard') }}" data-chart-key="attendance" data-chart-type="bar" role="img" aria-label="Attendance chart"></canvas></div></section>
+</div>
+
+<div class="grid grid--2 section">
+  <section class="card"><div class="card__head"><h2>Recent registrations</h2><a href="{{ url_for('admin.members') }}">View all</a></div>
+    {% if recent_members %}<ul class="list">{% for m in recent_members %}
+      <li><div><a href="{{ url_for('admin.member_detail', mid=m.id) }}">{{ m.user.name }}</a><br><small class="text-muted">{{ m.code }} · joined {{ m.join_date|fmtd }}</small></div>{{ status_badge(m.status) }}</li>{% endfor %}</ul>
+    {% else %}<div class="empty"><p>No members yet.</p></div>{% endif %}</section>
+  <section class="card"><div class="card__head"><h2>Recent payments</h2><a href="{{ url_for('admin.payments') }}">View all</a></div>
+    {% if recent_payments %}<ul class="list">{% for p in recent_payments %}
+      <li><div>{{ p.member.user.name }}<br><small class="text-muted">{{ p.plan.name }} · {{ p.created_at|fmtd }}</small></div><div style="text-align:right"><strong>{{ p.amount|money }}</strong><br>{{ status_badge(p.status) }}</div></li>{% endfor %}</ul>
+    {% else %}<div class="empty"><p>No payments yet.</p></div>{% endif %}</section>
+  <section class="card"><div class="card__head"><h2>Upcoming expiries</h2><a href="{{ url_for('admin.membership_tracking') }}">Track</a></div>
+    {% if expiring %}<ul class="list">{% for m in expiring %}
+      <li><div><a href="{{ url_for('admin.member_detail', mid=m.id) }}">{{ m.user.name }}</a><br><small class="text-muted">Expires {{ m.current_membership.end_date|fmtd }}</small></div>
+        <span class="badge {{ 'badge--error' if m.remaining_days <= 3 else 'badge--warning' }}">{{ m.remaining_days }} day(s)</span></li>{% endfor %}</ul>
+    {% else %}<div class="empty"><p>No memberships expiring soon.</p></div>{% endif %}</section>
+  <section class="card"><div class="card__head"><h2>Pending equipment reports</h2><a href="{{ url_for('admin.maintenance') }}">View all</a></div>
+    {% if pending_reports %}<ul class="list">{% for r in pending_reports %}
+      <li><div><a href="{{ url_for('admin.maintenance_detail', rid=r.id) }}">{{ r.title }}</a><br><small class="text-muted">{{ r.equipment.name }} · {{ r.created_at|fmtd }}</small></div>{{ status_badge(r.priority) }}</li>{% endfor %}</ul>
+    {% else %}<div class="empty"><p>No pending reports.</p></div>{% endif %}</section>
+</div>
+{% endblock %}
+{% block scripts %}<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script><script src="{{ url_for('static', filename='js/charts.js') }}"></script>{% endblock %}

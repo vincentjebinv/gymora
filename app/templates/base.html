@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  {% if csrf_token is defined %}<meta name="csrf-token" content="{{ csrf_token() }}">{% endif %}
+  <title>{% block title %}{{ page_title|default('Dashboard') }}{% endblock %} · GYMORA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/tokens.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/pages.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body data-role="{{ current_user.role|default('') }}">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="app">
+    {% include 'components/_sidebar.html' %}
+    <div class="main">
+      {% include 'components/_topbar.html' %}
+      <main class="content" id="main-content" tabindex="-1">
+        {% include 'components/_flash.html' %}
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+  </div>
+  {% include 'components/_confirm_modal.html' %}
+  <script src="{{ url_for('static', filename='js/api.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/ui.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/pages.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

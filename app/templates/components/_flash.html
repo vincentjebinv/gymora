@@ -1,0 +1,10 @@
+{# Flask flash() messages. Categories: success, error/danger, warning, info #}
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% for category, message in messages %}
+    {% set cat = 'error' if category in ('danger', 'error') else category %}
+    <div class="alert alert--{{ cat if cat in ('success','error','warning','info') else 'info' }}" role="{{ 'alert' if cat == 'error' else 'status' }}">
+      <i class="bi {{ {'success':'bi-check-circle','error':'bi-x-circle','warning':'bi-exclamation-triangle'}.get(cat,'bi-info-circle') }}" aria-hidden="true"></i>
+      <span>{{ message }}</span>
+    </div>
+  {% endfor %}
+{% endwith %}

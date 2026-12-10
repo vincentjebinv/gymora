@@ -1,0 +1,88 @@
+{# Shared workout view. trainer: can_edit. member: can_mark. admin: read only. #}
+{% extends 'base.html' %}
+{% from 'components/macros.html' import status_badge %}
+{% block content %}
+{% if not plan %}
+  <section class="card"><div class="empty"><i class="bi bi-activity" aria-hidden="true"></i>
+    <h3>No workout plan yet</h3><p>Your trainer will assign a plan here. {% if trainer %}Your trainer is {{ trainer.user.name }}.{% else %}You don't have a trainer assigned yet. Ask the front desk.{% endif %}</p></div></section>
+{% else %}
+<div class="page-head">
+  <div><h2 style="margin:0">{{ plan.name }}</h2>{% if back_url %}<a href="{{ back_url }}" class="text-muted"><i class="bi bi-arrow-left" aria-hidden="true"></i> Back</a>{% endif %}</div>
+  <div class="head-actions">{% if can_edit %}<a class="btn btn--ghost" href="{{ url_for('trainer.workout_edit', wid=plan.id) }}">Edit plan</a>{% endif %}</div>
+</div>
+
+<section class="card section">
+  <dl class="kv kv--compact">
+    <div><dt>Member</dt><dd>{{ plan.member.user.name }}</dd></div>
+    <div><dt>Trainer</dt><dd>{{ plan.trainer.user.name }}{% if plan.trainer.specialization %} · {{ plan.trainer.specialization }}{% endif %}</dd></div>
+    <div><dt>Difficulty</dt><dd>{{ plan.difficulty|title }}</dd></div>
+    <div><dt>Period</dt><dd>{{ plan.start_date|fmtd }} – {{ plan.end_date|fmtd }}</dd></div>
+    <div><dt>Weekly schedule</dt><dd>{{ (plan.schedule or '—').replace(',', ', ') }}</dd></div>
+    <div><dt>Status</dt><dd>{{ status_badge('ACTIVE' if plan.is_active else 'EXPIRED') }}</dd></div>
+  </dl>
+  {% if plan.description %}<p class="text-muted" style="margin-top:12px">{{ plan.description }}</p>{% endif %}
+  <div class="plan-progress">
+    <div class="progress progress--lg" role="progressbar" aria-valuenow="{{ plan.progress }}" aria-valuemin="0" aria-valuemax="100"><span id="plan-progress-bar" style="width:{{ plan.progress }}%"></span></div>
+    <small class="text-muted"><span id="plan-progress-text">{{ plan.done }} of {{ plan.total }} exercises done ({{ plan.progress }}%)</span></small>
+  </div>
+</section>
+
+{% for day, exercises in groups %}
+<section class="section">
+  <h3 class="day-title">{{ day if day != 'Any' else 'Any day' }}</h3>
+  <div class="grid grid--cards">
+    {% for e in exercises %}
+    <article class="card exercise {{ 'is-done' if e.completed_at }}" id="exercise-{{ e.id }}">
+      <header><h4>{{ e.name }}</h4>{% if e.muscle %}<span class="tag">{{ e.muscle }}</span>{% endif %}</header>
+      <ul class="spec">
+        {% if e.sets %}<li><strong>{{ e.sets }}</strong> sets</li>{% endif %}
+        {% if e.reps %}<li><strong>{{ e.reps }}</strong> reps</li>{% endif %}
+        {% if e.duration_min %}<li><strong>{{ e.duration_min }}</strong> min</li>{% endif %}
+        {% if e.rest_sec %}<li><strong>{{ e.rest_sec }}</strong>s rest</li>{% endif %}
+      </ul>
+      {% if e.instructions %}<p class="text-muted">{{ e.instructions }}</p>{% endif %}
+      <footer>
+        {% if can_mark %}
+          <button type="button" class="btn btn--sm {{ 'btn--primary' if e.completed_at else 'btn--ghost' }}"
+                  data-complete-url="{{ url_for('member.api_complete', eid=e.id) }}" aria-pressed="{{ 'true' if e.completed_at else 'false' }}">
+            {{ 'Completed' if e.completed_at else 'Mark as done' }}</button>
+        {% else %}
+          <span class="text-muted">{{ ('Done ' ~ (e.completed_at|fmtdt)) if e.completed_at else 'Not done yet' }}</span>
+        {% endif %}
+        {% if can_edit %}
+          <form method="post" action="{{ url_for('trainer.exercise_delete', wid=plan.id, eid=e.id) }}" data-confirm="Remove “{{ e.name }}” from this plan?">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button class="btn btn--sm btn--danger" type="submit">Remove</button></form>
+        {% endif %}
+      </footer>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% else %}
+<section class="card section"><div class="empty"><i class="bi bi-list-check" aria-hidden="true"></i><h3>No exercises yet</h3>
+  <p>{{ 'Add the first exercise below.' if can_edit else 'Your trainer has not added exercises to this plan yet.' }}</p></div></section>
+{% endfor %}
+
+{% if can_edit %}
+<section class="card section">
+  <div class="card__head"><h2>Add exercise</h2></div>
+  <form method="post" action="{{ url_for('trainer.exercise_add', wid=plan.id) }}" data-validate-form novalidate>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="form-grid">
+      <div class="field"><label for="ex-name">Exercise name <span class="req">*</span></label><input class="input" id="ex-name" name="name" data-validate="required"></div>
+      <div class="field"><label for="ex-muscle">Target muscle</label><input class="input" id="ex-muscle" name="muscle"></div>
+      <div class="field"><label for="ex-sets">Sets</label><input class="input" id="ex-sets" name="sets" type="number" min="0"></div>
+      <div class="field"><label for="ex-reps">Repetitions</label><input class="input" id="ex-reps" name="reps" type="number" min="0"></div>
+      <div class="field"><label for="ex-dur">Duration (min)</label><input class="input" id="ex-dur" name="duration_min" type="number" min="0"></div>
+      <div class="field"><label for="ex-rest">Rest time (sec)</label><input class="input" id="ex-rest" name="rest_sec" type="number" min="0"></div>
+      <div class="field"><label for="ex-day">Day</label>
+        <select class="select" id="ex-day" name="day">{% for d in days %}<option value="{{ d }}">{{ d if d != 'Any' else 'Any day' }}</option>{% endfor %}</select></div>
+      <div class="field field--wide"><label for="ex-ins">Instructions</label><textarea class="textarea" id="ex-ins" name="instructions" rows="3"></textarea></div>
+    </div>
+    <div class="form-actions"><button class="btn btn--primary" type="submit">Add exercise</button></div>
+  </form>
+</section>
+{% endif %}
+{% endif %}
+{% endblock %}

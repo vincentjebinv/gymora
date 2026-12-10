@@ -1,0 +1,42 @@
+{# Renders table/detail cells built in Python (utils.badge/link/actions/progress) #}
+{% from 'components/macros.html' import status_badge %}
+
+{% macro cell(c) -%}
+{%- if c is mapping -%}
+  {%- if 'badge' in c %}{{ status_badge(c['badge']) }}
+  {%- elif 'link' in c %}<a href="{{ c['link'][1] }}">{{ c['link'][0] }}</a>
+  {%- elif 'progress' in c %}<div class="progress" role="progressbar" aria-valuenow="{{ c['progress'] }}" aria-valuemin="0" aria-valuemax="100"><span style="width:{{ c['progress'] }}%"></span></div><small class="text-muted">{{ c['progress'] }}%</small>
+  {%- elif 'text' in c %}<span class="{{ c.get('cls', '') }}">{{ c['text'] }}</span>
+  {%- elif 'actions' in c %}<div class="row-actions">
+    {%- for a in c['actions'] %}
+      {%- if a.post %}<form method="post" action="{{ a.url }}" {% if a.confirm %}data-confirm="{{ a.confirm }}"{% endif %}>
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="btn btn--sm {{ 'btn--danger' if a.danger else 'btn--ghost' }}" type="submit">{{ a.label }}</button></form>
+      {%- else %}<a class="btn btn--sm btn--ghost" href="{{ a.url }}">{{ a.label }}</a>{% endif %}
+    {%- endfor %}</div>
+  {%- endif -%}
+{%- else -%}{{ '—' if c is none or c == '' else c }}{%- endif -%}
+{%- endmacro %}
+
+{% macro render_sections(sections) -%}
+{% for s in sections %}
+<section class="card section">
+  <div class="card__head"><h2>{{ s.title }}</h2></div>
+  {% if s.kv %}
+    <dl class="kv">
+      {% for label, value in s.kv %}<div><dt>{{ label }}</dt><dd>{{ cell(value) }}</dd></div>{% endfor %}
+    </dl>
+  {% endif %}
+  {% if s.table %}
+    {% if s.table.rows %}
+      <div class="table-wrap"><table class="table">
+        <thead><tr>{% for c in s.table.columns %}<th scope="col">{{ c }}</th>{% endfor %}</tr></thead>
+        <tbody>{% for row in s.table.rows %}<tr>{% for c in row %}<td>{{ cell(c) }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+      </table></div>
+    {% else %}
+      <div class="empty"><i class="bi bi-inbox" aria-hidden="true"></i><p>{{ s.table.empty }}</p></div>
+    {% endif %}
+  {% endif %}
+</section>
+{% endfor %}
+{%- endmacro %}

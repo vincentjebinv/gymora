@@ -1,0 +1,54 @@
+{# Generic form page. Context: fields, errors, info, note, sections, submit_label, cancel_url, form_title #}
+{% extends 'base.html' %}
+{% from 'components/cells.html' import cell, render_sections %}
+{% block content %}
+<section class="card section form-card">
+  {% if form_title %}<div class="card__head"><h2>{{ form_title }}</h2></div>{% endif %}
+  {% if info %}
+    <dl class="kv kv--compact">{% for label, value in info %}<div><dt>{{ label }}</dt><dd>{{ cell(value) }}</dd></div>{% endfor %}</dl>
+  {% endif %}
+  {% if note %}<div class="alert alert--info" role="note"><i class="bi bi-info-circle" aria-hidden="true"></i><span>{{ note }}</span></div>{% endif %}
+
+  <form method="post" data-validate-form novalidate>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="form-grid">
+    {% for f in fields %}
+      {% set err = errors.get(f.name) if errors else none %}
+      <div class="field {{ 'has-error' if err }} {{ 'field--wide' if f.type in ('textarea', 'checkgroup') }}">
+        {% if f.type != 'checkbox' %}
+          <label for="f-{{ f.name }}">{{ f.label }}{% if f.required %} <span class="req" aria-hidden="true">*</span>{% endif %}</label>
+        {% endif %}
+
+        {% if f.type == 'textarea' %}
+          <textarea class="textarea" id="f-{{ f.name }}" name="{{ f.name }}" rows="4" {{ 'required' if f.required }}
+            {% if f.required %}data-validate="required"{% endif %}>{{ f.value or '' }}</textarea>
+        {% elif f.type == 'select' %}
+          <select class="select" id="f-{{ f.name }}" name="{{ f.name }}" {{ 'required' if f.required }}
+            {% if f.required %}data-validate="required"{% endif %}>
+            {% for v, l in f.options %}<option value="{{ v }}" {{ 'selected' if v|string == (f.value or '')|string }}>{{ l }}</option>{% endfor %}
+          </select>
+        {% elif f.type == 'checkbox' %}
+          <label class="check"><input type="checkbox" id="f-{{ f.name }}" name="{{ f.name }}" value="1" {{ 'checked' if f.value }}> {{ f.label }}</label>
+        {% elif f.type == 'checkgroup' %}
+          <div class="checkgroup" role="group" aria-label="{{ f.label }}">
+            {% for v, l in f.options %}<label class="check"><input type="checkbox" name="{{ f.name }}" value="{{ v }}" {{ 'checked' if v in (f.value or []) }}> {{ l }}</label>{% endfor %}
+          </div>
+        {% else %}
+          <input class="input" id="f-{{ f.name }}" name="{{ f.name }}" type="{{ f.type }}" {% if f.type != 'password' %}value="{{ f.value or '' }}"{% endif %}
+            {{ 'required' if f.required }} {{ 'readonly' if f.readonly }} {% if f.type == 'number' %}step="any" min="0"{% endif %}
+            {% if f.required %}data-validate="required{{ '|email' if f.type == 'email' }}"{% elif f.type == 'email' %}data-validate="email"{% endif %}
+            {% if f.type == 'password' %}autocomplete="new-password"{% endif %}>
+        {% endif %}
+        {% if f.hint and f.type != 'checkbox' %}<div class="field__hint">{{ f.hint }}</div>{% endif %}
+        {% if err %}<div class="field__error" id="f-{{ f.name }}-err" role="alert">{{ err }}</div>{% endif %}
+      </div>
+    {% endfor %}
+    </div>
+    <div class="form-actions">
+      <button type="submit" class="btn btn--primary">{{ submit_label|default('Save') }}</button>
+      {% if cancel_url %}<a class="btn btn--ghost" href="{{ cancel_url }}">Cancel</a>{% endif %}
+    </div>
+  </form>
+</section>
+{% if sections %}{{ render_sections(sections) }}{% endif %}
+{% endblock %}

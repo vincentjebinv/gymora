@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="grid grid--2">
+  <section class="card">
+    <div class="card__head"><h2>Scan member QR</h2><span id="scan-state" class="badge badge--grey" role="status">Scanner stopped</span></div>
+    <div id="qr-reader" class="qr-reader" aria-label="Camera preview"></div>
+    <div class="form-actions">
+      <button id="scan-start" class="btn btn--primary" type="button"><i class="bi bi-camera-video" aria-hidden="true"></i> Start scanner</button>
+      <button id="scan-stop" class="btn btn--ghost" type="button" disabled><i class="bi bi-stop-circle" aria-hidden="true"></i> Stop scanner</button>
+    </div>
+    <p id="scan-msg" class="text-muted" role="status">Camera access needs HTTPS or localhost and your permission.</p>
+    <hr class="sep">
+    <form id="manual-form" novalidate>
+      <div class="field"><label for="manual-id">Manual member ID lookup</label>
+        <div class="inline"><input class="input" id="manual-id" placeholder="e.g. FT-M0001" autocomplete="off"><button class="btn btn--ghost" type="submit">Verify</button></div>
+        <div class="field__hint">Use when the member cannot show a QR code. The backend still checks the membership.</div></div>
+    </form>
+  </section>
+  <section class="card"><div class="card__head"><h2>Verification result</h2></div>
+    <div id="scan-result" aria-live="assertive"><div class="empty"><i class="bi bi-qr-code-scan" aria-hidden="true"></i><h3>Waiting for a scan</h3><p>The result from the server appears here.</p></div></div>
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<script>window.QR_VERIFY_URL = "{{ url_for('admin.api_qr_verify') }}";</script>
+<script src="{{ url_for('static', filename='js/qr-scanner.js') }}"></script>
+{% endblock %}

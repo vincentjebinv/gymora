@@ -1,0 +1,28 @@
+{% extends 'base_auth.html' %}
+{% block title %}{{ reg_title }}{% endblock %}
+{% block auth_content %}
+<div class="auth__card">
+  <div class="auth__brand"><i class="bi bi-lightning-charge-fill" aria-hidden="true"></i> GYMORA</div>
+  <div class="card">
+    <h1>{{ reg_title }}</h1>
+    <p class="text-muted">{{ reg_subtitle }}</p>
+    {% include 'components/_flash.html' %}
+    <form method="post" data-validate-form novalidate>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      {% for f in fields %}
+      {% set err = errors.get(f.name) %}
+      <div class="field {{ 'has-error' if err }}">
+        <label for="r-{{ f.name }}">{{ f.label }}{% if f.required %} <span class="req" aria-hidden="true">*</span>{% endif %}</label>
+        <input class="input" id="r-{{ f.name }}" name="{{ f.name }}" type="{{ f.type }}" {% if f.type != 'password' %}value="{{ f.value or '' }}"{% endif %}
+          {{ 'required' if f.required }} {% if f.required %}data-validate="required{{ '|email' if f.type == 'email' }}{{ '|minlength:8' if f.name == 'password' }}"{% endif %}
+          autocomplete="{{ {'email':'email','password':'new-password','confirm_password':'new-password','name':'name','phone':'tel'}.get(f.name, 'off') }}">
+        {% if f.hint %}<div class="field__hint">{{ f.hint }}</div>{% endif %}
+        {% if err %}<div class="field__error" role="alert">{{ err }}</div>{% endif %}
+      </div>
+      {% endfor %}
+      <button type="submit" class="btn btn--primary btn--block">{{ submit_label }}</button>
+    </form>
+    <p class="text-muted" style="text-align:center;margin:16px 0 0">Already have an account? <a href="{{ login_url }}">Sign in</a></p>
+  </div>
+</div>
+{% endblock %}

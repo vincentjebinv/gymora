@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% from 'components/macros.html' import stat_card, status_badge %}
+{% from 'components/cells.html' import cell %}
+{% block content %}
+<div class="grid grid--stats section">{% for label, value, icon, tone in stats %}{{ stat_card(label, value, icon, tone) }}{% endfor %}</div>
+<div class="grid grid--2 section">
+  <section class="card"><div class="card__head"><h2>Workout completion</h2></div>
+    <div class="chart-box"><canvas data-chart-url="{{ url_for('trainer.api_dashboard') }}" data-chart-key="completion" data-chart-type="doughnut" role="img" aria-label="Workout completion chart"></canvas></div></section>
+  <section class="card"><div class="card__head"><h2>Assigned members</h2><a href="{{ url_for('trainer.members') }}">View all</a></div>
+    {% if members %}<ul class="list">{% for m in members %}<li><div>{{ m.user.name }}<br><small class="text-muted">{{ m.code }}</small></div>{{ status_badge(m.status) }}</li>{% endfor %}</ul>
+    {% else %}<div class="empty"><p>No members assigned yet.</p></div>{% endif %}</section>
+  <section class="card"><div class="card__head"><h2>Recent workout activity</h2></div>
+    {% if recent %}<ul class="list">{% for e, p in recent %}<li><div>{{ p.member.user.name }} finished <strong>{{ e.name }}</strong><br><small class="text-muted">{{ p.name }}</small></div><small class="text-muted">{{ e.completed_at|fmtdt }}</small></li>{% endfor %}</ul>
+    {% else %}<div class="empty"><p>No completed exercises yet.</p></div>{% endif %}</section>
+  <section class="card"><div class="card__head"><h2>Active plans and schedules</h2><a href="{{ url_for('trainer.workout_plans') }}">View all</a></div>
+    {% if plans %}<ul class="list">{% for p in plans %}<li><div><a href="{{ url_for('trainer.workout_detail', wid=p.id) }}">{{ p.name }}</a><br><small class="text-muted">{{ p.member.user.name }} · {{ (p.schedule or '—').replace(',', ', ') }}</small></div>{{ cell({'progress': p.progress}) }}</li>{% endfor %}</ul>
+    {% else %}<div class="empty"><p>No active plans.</p></div>{% endif %}</section>
+</div>
+{% endblock %}
+{% block scripts %}<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script><script src="{{ url_for('static', filename='js/charts.js') }}"></script>{% endblock %}

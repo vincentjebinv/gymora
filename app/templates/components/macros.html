@@ -1,0 +1,87 @@
+{# Reusable Jinja macros. Usage: {% from 'components/macros.html' import stat_card, status_badge ... %} #}
+
+{% macro stat_card(label, value, icon='bi-activity', tone='', id='') -%}
+<div class="card stat" {% if id %}id="{{ id }}"{% endif %}>
+  <div class="stat__icon {% if tone %}stat__icon--{{ tone }}{% endif %}"><i class="bi {{ icon }}" aria-hidden="true"></i></div>
+  <div>
+    <div class="stat__value" data-stat-value>{{ value if value is not none else '—' }}</div>
+    <div class="stat__label">{{ label }}</div>
+  </div>
+</div>
+{%- endmacro %}
+
+{# status: ACTIVE, EXPIRING_SOON, EXPIRED, SUSPENDED, AVAILABLE, UNDER_REPAIR, UNAVAILABLE, REPORTED, UNDER_REPAIR, FIXED, PAID, PENDING, FAILED #}
+{% macro status_badge(status) -%}
+{% set s = (status or '')|string|upper|replace(' ', '_') %}
+{% set tone = {
+  'ACTIVE':'success','AVAILABLE':'success','FIXED':'success','PAID':'success','COMPLETED':'success','SUCCESS':'success',
+  'EXPIRING_SOON':'warning','UNDER_REPAIR':'warning','PENDING':'info','REPORTED':'info',
+  'EXPIRED':'error','UNAVAILABLE':'error','FAILED':'error','REJECTED':'error',
+  'SUSPENDED':'grey','INACTIVE':'grey','HIGH':'error','MEDIUM':'info','LOW':'grey','INSIDE':'warning'
+}.get(s, 'grey') %}
+<span class="badge badge--{{ tone }}">{{ s|replace('_', ' ') or 'Unknown' }}</span>
+{%- endmacro %}
+
+{% macro empty_state(title='Nothing here yet', text='', icon='bi-inbox') -%}
+<div class="empty"><i class="bi {{ icon }}" aria-hidden="true"></i><h3>{{ title }}</h3><p>{{ text }}</p></div>
+{%- endmacro %}
+
+{% macro alert(message, type='info') -%}
+<div class="alert alert--{{ type }}" role="{{ 'alert' if type == 'error' else 'status' }}">{{ message }}</div>
+{%- endmacro %}
+
+{% macro form_field(name, label, type='text', required=false, placeholder='', value='', validate='', hint='', autocomplete='') -%}
+<div class="field">
+  <label for="{{ name }}">{{ label }}{% if required %} <span class="req" aria-hidden="true">*</span>{% endif %}</label>
+  <input class="input" id="{{ name }}" name="{{ name }}" type="{{ type }}" value="{{ value }}" placeholder="{{ placeholder }}"
+         {% if required %}required aria-required="true"{% endif %}
+         {% if validate or required %}data-validate="{{ ('required|' if required else '') ~ validate }}"{% endif %}
+         {% if autocomplete %}autocomplete="{{ autocomplete }}"{% endif %}>
+  {% if hint %}<div class="field__hint">{{ hint }}</div>{% endif %}
+</div>
+{%- endmacro %}
+
+{% macro select_field(name, label, options, selected='', required=false) -%}
+<div class="field">
+  <label for="{{ name }}">{{ label }}{% if required %} <span class="req" aria-hidden="true">*</span>{% endif %}</label>
+  <select class="select" id="{{ name }}" name="{{ name }}" {% if required %}required data-validate="required"{% endif %}>
+    <option value="">Select…</option>
+    {% for val, text in options %}<option value="{{ val }}" {% if val|string == selected|string %}selected{% endif %}>{{ text }}</option>{% endfor %}
+  </select>
+</div>
+{%- endmacro %}
+
+{# Call with {% call modal('add-member', 'Add member') %} body {% endcall %}. Footer buttons go inside the body. #}
+{% macro modal(id, title) -%}
+<div class="modal" id="{{ id }}" role="dialog" aria-modal="true" aria-labelledby="{{ id }}-title" aria-hidden="true">
+  <div class="modal__dialog">
+    <div class="modal__head">
+      <h2 id="{{ id }}-title">{{ title }}</h2>
+      <button type="button" class="icon-btn" data-modal-close aria-label="Close"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+    </div>
+    <div class="modal__body">{{ caller() }}</div>
+  </div>
+</div>
+{%- endmacro %}
+
+{# Table shell: JS fills <tbody> from the API. columns = list of header labels. #}
+{% macro data_table(id, columns, caption='') -%}
+<div class="table-wrap" id="{{ id }}-wrap">
+  <table class="table" id="{{ id }}">
+    {% if caption %}<caption class="visually-hidden">{{ caption }}</caption>{% endif %}
+    <thead><tr>{% for c in columns %}<th scope="col">{{ c }}</th>{% endfor %}</tr></thead>
+    <tbody></tbody>
+  </table>
+</div>
+<div id="{{ id }}-state"></div>
+<div class="pagination" id="{{ id }}-pagination" aria-label="Pagination"></div>
+{%- endmacro %}
+
+{% macro search_bar(id='search', placeholder='Search…') -%}
+<div class="search">
+  <label class="visually-hidden" for="{{ id }}">{{ placeholder }}</label>
+  <input class="input" type="search" id="{{ id }}" placeholder="{{ placeholder }}">
+</div>
+{%- endmacro %}
+
+{% macro spinner() -%}<div class="spinner" role="status" aria-label="Loading"></div>{%- endmacro %}

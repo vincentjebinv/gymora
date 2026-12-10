@@ -1,0 +1,66 @@
+{# Generic list page. Context: columns, rows, page, filters, actions, stats, chart, empty #}
+{% extends 'base.html' %}
+{% from 'components/macros.html' import stat_card %}
+{% from 'components/cells.html' import cell %}
+{% block content %}
+{% if actions %}
+<div class="page-head"><div></div>
+  <div class="head-actions">{% for a in actions %}<a class="btn btn--primary" href="{{ a.url }}">{{ a.label }}</a>{% endfor %}</div>
+</div>
+{% endif %}
+
+{% if stats %}
+<div class="grid grid--stats section">
+  {% for label, value, icon, tone in stats %}{{ stat_card(label, value, icon, tone) }}{% endfor %}
+</div>
+{% endif %}
+
+{% if chart %}
+<section class="card section"><div class="card__head"><h2>{{ chart.title }}</h2></div>
+  <div class="chart-box"><canvas data-chart-url="{{ chart.url }}" data-chart-key="{{ chart.key }}" data-chart-type="{{ chart.type }}" aria-label="{{ chart.title }}" role="img"></canvas></div>
+</section>
+{% endif %}
+
+<section class="card section">
+  {% if filters %}
+  <form class="toolbar" method="get" role="search">
+    {% for f in filters %}
+      <div class="toolbar__item {{ 'search' if f.type == 'search' }}">
+        <label class="visually-hidden" for="flt-{{ f.name }}">{{ f.label }}</label>
+        {% if f.type == 'select' %}
+          <select class="select" id="flt-{{ f.name }}" name="{{ f.name }}">
+            {% for v, l in f.options %}<option value="{{ v }}" {{ 'selected' if v|string == f.value|string }}>{{ l }}</option>{% endfor %}
+          </select>
+        {% elif f.type == 'date' %}
+          <input class="input" type="date" id="flt-{{ f.name }}" name="{{ f.name }}" value="{{ f.value }}" title="{{ f.label }}" aria-label="{{ f.label }}">
+        {% else %}
+          <input class="input" type="search" id="flt-{{ f.name }}" name="{{ f.name }}" value="{{ f.value }}" placeholder="{{ f.label }}">
+        {% endif %}
+      </div>
+    {% endfor %}
+    <button class="btn btn--primary" type="submit">Filter</button>
+    {% if request.args %}<a class="btn btn--ghost" href="{{ request.path }}">Reset</a>{% endif %}
+  </form>
+  {% endif %}
+
+  {% if rows %}
+    <div class="table-wrap"><table class="table">
+      <thead><tr>{% for c in columns %}<th scope="col">{{ c }}</th>{% endfor %}</tr></thead>
+      <tbody>{% for row in rows %}<tr>{% for c in row %}<td>{{ cell(c) }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+    </table></div>
+    {% if page and page.pages > 1 %}
+      {% set qargs = request.args.to_dict() %}{% set _ = qargs.pop('page', None) %}
+      <nav class="pagination" aria-label="Pagination">
+        <span class="text-muted" style="align-self:center;margin-right:8px">Page {{ page.page }} of {{ page.pages }} · {{ page.total }} total</span>
+        {% if page.has_prev %}<a class="btn btn--sm btn--ghost" href="{{ url_for(request.endpoint, page=page.page-1, **qargs) }}">Previous</a>{% endif %}
+        {% if page.has_next %}<a class="btn btn--sm btn--ghost" href="{{ url_for(request.endpoint, page=page.page+1, **qargs) }}">Next</a>{% endif %}
+      </nav>
+    {% endif %}
+  {% else %}
+    <div class="empty"><i class="bi bi-inbox" aria-hidden="true"></i>
+      <h3>{{ empty[0] if empty else 'Nothing here yet' }}</h3><p>{{ empty[1] if empty else '' }}</p></div>
+  {% endif %}
+</section>
+{% endblock %}
+
+{% block scripts %}{% if chart %}<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script><script src="{{ url_for('static', filename='js/charts.js') }}"></script>{% endif %}{% endblock %}

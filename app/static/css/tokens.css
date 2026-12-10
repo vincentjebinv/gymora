@@ -1,0 +1,33 @@
+/* GYMORA design tokens */
+:root {
+  --ft-bg: #111315;
+  --ft-sidebar: #181B1F;
+  --ft-card: #202429;
+  --ft-card-hover: #262b31;
+  --ft-border: #2c3138;
+  --ft-accent: #FF7A00;
+  --ft-accent-2: #FF9F43;
+  --ft-accent-soft: rgba(255, 122, 0, .14);
+  --ft-text: #FFFFFF;
+  --ft-text-2: #A0A5AB;
+  --ft-success: #22C55E;
+  --ft-warning: #F59E0B;
+  --ft-error: #EF4444;
+  --ft-grey: #6B7280;
+
+  --ft-radius-sm: 8px;
+  --ft-radius: 12px;
+  --ft-radius-lg: 16px;
+  --ft-shadow: 0 4px 16px rgba(0, 0, 0, .28);
+  --ft-shadow-hover: 0 8px 24px rgba(0, 0, 0, .4);
+
+  --ft-sidebar-w: 260px;
+  --ft-sidebar-w-collapsed: 76px;
+  --ft-topbar-h: 68px;
+
+  --ft-font: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --ft-transition: .18s ease;
+
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px;
+  --sp-5: 24px; --sp-6: 32px; --sp-7: 48px;
+}

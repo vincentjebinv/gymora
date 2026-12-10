@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% from 'components/macros.html' import status_badge %}
+{% block content %}
+<div class="page-head"><div></div><div class="head-actions"><a class="btn btn--primary" href="{{ url_for('admin.plan_new') }}">Add plan</a></div></div>
+{% if plans %}
+<div class="grid grid--cards">
+  {% for p in plans %}
+  <article class="card plan {{ 'is-inactive' if not p.active }}">
+    <header><h3>{{ p.name }}</h3>{{ status_badge('ACTIVE' if p.active else 'INACTIVE') }}</header>
+    <div class="plan__price">{{ p.price|money }}<small> / {{ p.duration_days }} days</small></div>
+    {% if p.description %}<p class="text-muted">{{ p.description }}</p>{% endif %}
+    <ul class="plan__features">{% for f in p.feature_list %}<li><i class="bi bi-check2" aria-hidden="true"></i> {{ f }}</li>{% endfor %}</ul>
+    <footer>
+      <a class="btn btn--sm btn--ghost" href="{{ url_for('admin.plan_edit', pid=p.id) }}">Edit</a>
+      <form method="post" action="{{ url_for('admin.plan_toggle', pid=p.id) }}" data-confirm="{{ 'Deactivate' if p.active else 'Activate' }} {{ p.name }}?">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="btn btn--sm btn--ghost" type="submit">{{ 'Deactivate' if p.active else 'Activate' }}</button></form>
+    </footer>
+  </article>
+  {% endfor %}
+</div>
+{% else %}
+<section class="card"><div class="empty"><i class="bi bi-card-list" aria-hidden="true"></i><h3>No plans yet</h3><p>Create the first membership plan.</p></div></section>
+{% endif %}
+{% endblock %}

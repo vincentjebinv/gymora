@@ -1,0 +1,39 @@
+{# Role-aware sidebar. Expects `current_user.role` from the backend session and the `nav_for` helper. #}
+{% set role = current_user.role|default('')|lower %}
+<aside class="sidebar" id="sidebar" aria-label="Main navigation">
+  <div class="sidebar__brand">
+    <i class="bi bi-lightning-charge-fill" aria-hidden="true"></i><span>GYMORA</span>
+  </div>
+  <nav class="sidebar__nav">
+    <ul>
+      {% for item in nav_for(role) %}
+        <li>
+          {% if item.url %}
+            <a class="nav-link {% if request.path == item.url or (item.url != '/' and request.path.startswith(item.url ~ '/')) %}active{% endif %}"
+               href="{{ item.url }}" {% if request.path == item.url %}aria-current="page"{% endif %} title="{{ item.label }}">
+              <i class="bi {{ item.icon }}" aria-hidden="true"></i><span class="nav-label">{{ item.label }}</span>
+            </a>
+          {% else %}
+            <span class="nav-link" aria-disabled="true" title="{{ item.label }}: backend route '{{ item.endpoint }}' not available yet">
+              <i class="bi {{ item.icon }}" aria-hidden="true"></i><span class="nav-label">{{ item.label }}</span>
+              <span class="pending-tag">Pending</span>
+            </span>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  </nav>
+  <div class="sidebar__footer">
+    <button type="button" class="sidebar__toggle sidebar__toggle--collapse" data-sidebar-collapse aria-expanded="true" title="Collapse sidebar">
+      <i class="bi bi-layout-sidebar-inset" aria-hidden="true"></i><span class="nav-label">Collapse</span>
+    </button>
+    {% set logout = safe_url('auth.logout') %}
+    {% if logout %}
+      <a class="nav-link" href="{{ logout }}" title="Logout"><i class="bi bi-box-arrow-right" aria-hidden="true"></i><span class="nav-label">Logout</span></a>
+    {% else %}
+      <span class="nav-link" aria-disabled="true" title="Backend route 'auth.logout' not available yet">
+        <i class="bi bi-box-arrow-right" aria-hidden="true"></i><span class="nav-label">Logout</span><span class="pending-tag">Pending</span>
+      </span>
+    {% endif %}
+  </div>
+</aside>

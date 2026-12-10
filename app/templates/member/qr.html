@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% from 'components/macros.html' import status_badge %}
+{% block content %}
+<div class="grid grid--2">
+  <section class="card qr-card">
+    <h2>{{ m.user.name }}</h2>
+    <p class="text-muted">Member ID: <strong>{{ m.code }}</strong></p>
+    <div class="qr-frame"><img src="{{ url_for('member.qr_image') }}" alt="Your personal entry QR code" width="260" height="260"></div>
+    <p>{{ status_badge(m.status) }}</p>
+    {% if m.status in ('EXPIRED', 'SUSPENDED', 'NONE') %}<p class="text-muted">This code will be rejected at the gate until your membership is active.</p>{% endif %}
+  </section>
+  <section class="card"><div class="card__head"><h2>How to use</h2></div>
+    <ol class="steps"><li>Open this page on your phone and raise the screen brightness.</li><li>Hold the code in front of the scanner at the gym entrance.</li><li>Wait for the green “Entry approved” message.</li><li>Scan again when you leave to record your exit time.</li></ol>
+    <div class="alert alert--info" role="note"><i class="bi bi-shield-lock" aria-hidden="true"></i><span>Your code is a private random token. Don't share screenshots. If you think someone copied it, generate a new one.</span></div>
+    <form method="post" action="{{ url_for('member.qr_refresh') }}" data-confirm="Generate a new QR code? Your current code stops working immediately.">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn--ghost" type="submit"><i class="bi bi-arrow-repeat" aria-hidden="true"></i> Generate new QR code</button></form>
+  </section>
+</div>
+{% endblock %}

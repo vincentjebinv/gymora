@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% from 'components/macros.html' import stat_card, status_badge %}
+{% block content %}
+{% if m.status in ('EXPIRED', 'EXPIRING_SOON', 'NONE', 'SUSPENDED') %}
+<div class="alert {{ 'alert--error' if m.status in ('EXPIRED','SUSPENDED') else 'alert--warning' }}" role="alert"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i>
+  <span>{% if m.status == 'EXPIRED' %}Your membership expired on {{ ms.end_date|fmtd }}.{% elif m.status == 'EXPIRING_SOON' %}Your membership ends in {{ m.remaining_days }} day(s).{% elif m.status == 'SUSPENDED' %}Your membership is suspended. Contact the front desk.{% else %}You don't have an active membership yet.{% endif %}
+  {% if m.status != 'SUSPENDED' %}<a href="{{ url_for('member.membership') }}">Renew now</a>{% endif %}</span></div>
+{% endif %}
+
+<div class="grid grid--stats section">
+  {{ stat_card('Membership status', m.status.replace('_', ' ').title(), 'bi-card-checklist', 'success' if m.status == 'ACTIVE' else 'warning' if m.status == 'EXPIRING_SOON' else 'error') }}
+  {{ stat_card('Expiry date', ms.end_date|fmtd if ms else '—', 'bi-calendar-event') }}
+  {{ stat_card('Days remaining', (m.remaining_days if m.remaining_days >= 0 else 0) if ms else '—', 'bi-hourglass-split') }}
+  {{ stat_card('Total attendance', total_visits, 'bi-calendar-check') }}
+  {{ stat_card('Workout progress', (plan.progress ~ '%') if plan else '—', 'bi-activity') }}
+  {{ stat_card('Latest payment', (latest_pay.amount|money) if latest_pay else '—', 'bi-receipt') }}
+</div>
+
+<div class="grid grid--2 section">
+  <section class="card"><div class="card__head"><h2>Membership progress</h2>{{ status_badge(m.status) }}</div>
+    {% if ms %}<p class="text-muted">{{ ms.plan.name }} · {{ ms.start_date|fmtd }} – {{ ms.end_date|fmtd }}</p>
+      <div class="progress progress--lg" role="progressbar" aria-valuenow="{{ pct }}" aria-valuemin="0" aria-valuemax="100"><span style="width:{{ pct }}%"></span></div>
+      <small class="text-muted">{{ pct }}% of your plan used</small>
+    {% else %}<div class="empty"><p>No membership yet. <a href="{{ url_for('member.membership') }}">Choose a plan</a>.</p></div>{% endif %}</section>
+  <section class="card"><div class="card__head"><h2>Your trainer</h2></div>
+    {% if m.trainer %}<div class="trainer"><span class="avatar">{{ m.trainer.user.name[:1] }}</span><div><strong>{{ m.trainer.user.name }}</strong><br>
+      <small class="text-muted">{{ m.trainer.specialization or 'Trainer' }}</small><br><small class="text-muted">{{ m.trainer.user.phone or m.trainer.user.email }}</small></div></div>
+    {% else %}<div class="empty"><p>No trainer assigned yet.</p></div>{% endif %}</section>
+  <section class="card"><div class="card__head"><h2>Today's workout ({{ today_name }})</h2><a href="{{ url_for('member.workout') }}">Open plan</a></div>
+    {% if todays %}<ul class="list">{% for e in todays %}<li><div>{{ e.name }}<br><small class="text-muted">{% if e.sets %}{{ e.sets }}×{{ e.reps or '—' }}{% endif %} {{ e.muscle or '' }}</small></div>{{ status_badge('COMPLETED' if e.completed_at else 'PENDING') }}</li>{% endfor %}</ul>
+    {% else %}<div class="empty"><p>{{ 'Nothing scheduled today.' if plan else 'No workout plan assigned yet.' }}</p></div>{% endif %}</section>
+  <section class="card"><div class="card__head"><h2>Recent attendance</h2><a href="{{ url_for('member.attendance') }}">View all</a></div>
+    {% if recent %}<ul class="list">{% for a in recent %}<li><div>{{ a.entry_time|fmtd }}<br><small class="text-muted">{{ a.entry_time|fmtt }} – {{ a.exit_time|fmtt }}</small></div>{{ status_badge(a.status) }}</li>{% endfor %}</ul>
+    {% else %}<div class="empty"><p>No visits yet.</p></div>{% endif %}</section>
+</div>
+<section class="card section"><div class="card__head"><h2>Latest notifications</h2><a href="{{ url_for('member.notifications') }}">View all</a></div>
+  {% if notes %}<ul class="list">{% for n in notes %}<li><div><strong>{{ n.title }}</strong>{% if not n.is_read %} <span class="badge badge--warning">New</span>{% endif %}<br><small class="text-muted">{{ n.message }}</small></div><small class="text-muted">{{ n.created_at|fmtd }}</small></li>{% endfor %}</ul>
+  {% else %}<div class="empty"><p>No notifications.</p></div>{% endif %}</section>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% from 'components/macros.html' import stat_card %}
+{% from 'components/cells.html' import cell %}
+{% block content %}
+<div class="grid grid--stats section">{% for label, value, icon, tone in stats %}{{ stat_card(label, value, icon, tone) }}{% endfor %}</div>
+<div class="grid grid--2 section">
+  <section class="card"><div class="card__head"><h2>Last 6 months</h2></div>
+    <div class="table-wrap"><table class="table"><thead><tr><th>Month</th><th>Revenue</th><th>New members</th><th>Check-ins</th></tr></thead>
+      <tbody>{% for r in monthly %}<tr>{% for c in r %}<td>{{ c }}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div></section>
+  <div class="grid">
+    <section class="card"><div class="card__head"><h2>Plans</h2></div>
+      <div class="table-wrap"><table class="table"><thead><tr><th>Plan</th><th>Price</th><th>Sold</th><th>Status</th></tr></thead>
+        <tbody>{% for r in plan_rows %}<tr>{% for c in r %}<td>{{ cell(c) }}</td>{% endfor %}</tr>{% else %}<tr><td colspan="4">No plans.</td></tr>{% endfor %}</tbody></table></div></section>
+    <section class="card"><div class="card__head"><h2>Equipment status</h2></div>
+      <div class="table-wrap"><table class="table"><thead><tr><th>Availability</th><th>Count</th></tr></thead>
+        <tbody>{% for r in equip_rows %}<tr><td>{{ r[0] }}</td><td>{{ r[1] }}</td></tr>{% endfor %}</tbody></table></div></section>
+  </div>
+</div>
+{% endblock %}
