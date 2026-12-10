@@ -3,6 +3,12 @@
 Flask + SQLAlchemy backend, Jinja2 templates, vanilla JS, Chart.js, html5-qrcode.
 Roles: **admin**, **trainer**, **member**. Every permission is enforced on the server.
 
+### 🚀 Live Website Demo
+
+**[🌐 Visit GYMORA – Live Demo](https://gymora-5dmb.onrender.com)**
+
+Explore GYMORA, a Gym Management System featuring dedicated dashboards and functionality for Admins, Trainers, and Members.
+
 ## Run it (VS Code terminal)
 
 ```powershell
