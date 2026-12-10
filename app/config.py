@@ -79,3 +79,6 @@ class Config:
     SESSION_COOKIE_HTTPONLY = True
     SESSION_COOKIE_SAMESITE = "Lax"
     EXPIRING_SOON_DAYS = 7
+
+    # Contact form Google Sheet Apps Script Web App URL (set in instance/.env or .env)
+    GOOGLE_SHEET_WEBHOOK_URL = os.environ.get("GOOGLE_SHEET_WEBHOOK_URL", "")

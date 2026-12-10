@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" fill="none">
+  <rect width="600" height="400" fill="#16181e"/>
+  <circle cx="130" cy="90" r="150" fill="#b8e62d" fill-opacity="0.1"/>
+  <!-- Heart-rate / cadence wave -->
+  <path d="M50 220 H165 L205 140 L245 275 L295 110 L345 255 L385 185 L430 220 H550" stroke="#b8e62d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <rect x="110" y="295" width="380" height="12" rx="6" fill="#272b34"/>
+</svg>

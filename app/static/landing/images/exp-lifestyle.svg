@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" fill="none">
+  <rect width="600" height="400" fill="#16181e"/>
+  <circle cx="300" cy="200" r="160" fill="#b8e62d" fill-opacity="0.09"/>
+  <!-- Community rings -->
+  <circle cx="220" cy="185" r="54" fill="#1f232b" stroke="#b8e62d" stroke-opacity="0.55" stroke-width="3"/>
+  <circle cx="380" cy="185" r="54" fill="#1f232b" stroke="#ffffff" stroke-opacity="0.18" stroke-width="3"/>
+  <circle cx="300" cy="215" r="64" fill="#232831" stroke="#b8e62d" stroke-width="3"/>
+  <path d="M276 215 L294 233 L328 197" stroke="#b8e62d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

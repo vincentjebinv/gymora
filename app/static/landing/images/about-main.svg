@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#141619"/>
+      <stop offset="100%" stop-color="#1d2026"/>
+    </linearGradient>
+    <radialGradient id="g" cx="75%" cy="20%" r="55%">
+      <stop offset="0%" stop-color="#b8e62d" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#b8e62d" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <rect width="800" height="500" fill="url(#g)"/>
+  <!-- Gym floor perspective lines -->
+  <g stroke="#ffffff" stroke-opacity="0.06" stroke-width="1.5">
+    <line x1="0" y1="380" x2="800" y2="380"/>
+    <line x1="120" y1="380" x2="260" y2="210"/>
+    <line x1="400" y1="380" x2="400" y2="210"/>
+    <line x1="680" y1="380" x2="540" y2="210"/>
+  </g>
+  <!-- Dumbbell rack -->
+  <g transform="translate(150, 180)">
+    <rect x="0" y="130" width="500" height="14" rx="6" fill="#2b2f38"/>
+    <rect x="40" y="144" width="14" height="65" rx="4" fill="#23262e"/>
+    <rect x="446" y="144" width="14" height="65" rx="4" fill="#23262e"/>
+    <!-- Dumbbells -->
+    <g fill="#22252d" stroke="#b8e62d" stroke-opacity="0.5" stroke-width="2">
+      <rect x="35" y="90" width="76" height="36" rx="8"/>
+      <rect x="145" y="94" width="70" height="32" rx="7"/>
+      <rect x="250" y="98" width="64" height="28" rx="6"/>
+      <rect x="348" y="94" width="70" height="32" rx="7"/>
+    </g>
+  </g>
+  <!-- Overhead LED strip -->
+  <rect x="220" y="56" width="360" height="6" rx="3" fill="#b8e62d" fill-opacity="0.8"/>
+</svg>

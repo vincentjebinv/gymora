@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="About GYMORA - Premium Gym Management System">
+  <title>About GYMORA | More Than a Gym, A Lifestyle</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='landing/css/landing.css') }}">
+</head>
+<body>
+
+  <a href="#main-content" class="landing-skip-link">Skip to content</a>
+
+  <nav class="landing-nav" id="landing-nav">
+    <div class="landing-nav-container">
+      <a href="/" class="landing-nav-logo">GYMORA</a>
+      <ul class="landing-nav-menu" id="landing-nav-menu">
+        <li><a href="#home" class="landing-nav-link">Home</a></li>
+        <li><a href="#about" class="landing-nav-link">About</a></li>
+        <li><a href="#features" class="landing-nav-link">Features</a></li>
+        <li><a href="#plans" class="landing-nav-link">Membership Plans</a></li>
+        <li><a href="#trainers" class="landing-nav-link">Trainers</a></li>
+        <li><a href="#contact" class="landing-nav-link">Contact</a></li>
+      </ul>
+      <div class="landing-nav-actions">
+        <a href="{{ url_for('auth.login') }}" class="landing-btn landing-btn-outline landing-btn-sm">Login</a>
+        <a href="{{ url_for('auth.register') }}" class="landing-btn landing-btn-primary landing-btn-sm">Get Started</a>
+      </div>
+      <button class="landing-nav-toggle" id="landing-nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span class="landing-nav-toggle-line"></span>
+        <span class="landing-nav-toggle-line"></span>
+        <span class="landing-nav-toggle-line"></span>
+      </button>
+    </div>
+  </nav>
+
+  <section class="landing-hero" style="min-height: 50vh; padding: 6rem 2rem 2rem;">
+    <div class="landing-hero-overlay"></div>
+    <div class="landing-hero-content">
+      <span class="landing-hero-badge">About GYMORA</span>
+      <h1 class="landing-hero-title" style="font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 1rem;">More Than a Gym. <strong>A Lifestyle.</strong></h1>
+      <p class="landing-hero-subtitle" style="font-size: 1.1rem; max-width: 600px; margin: 0 auto;">
+        GYMORA is built for people who take their fitness seriously. We combine a modern training environment
+        with professional coaching and smart membership management so you can focus on results, not paperwork.
+      </p>
+    </div>
+  </section>
+
+  <section class="landing-about" id="about" style="padding: 5rem 0;">
+    <div class="landing-container">
+      <div class="landing-section-header" style="text-align: left;">
+        <span class="landing-section-tag">Our Philosophy</span>
+        <h2 class="landing-section-title">Why GYMORA Exists</h2>
+        <p class="landing-section-lead">
+          Most gyms sell access. We sell outcomes. GYMORA was built around the idea that fitness should be
+          simple, accountable, and supported by real people who care about your progress.
+        </p>
+      </div>
+      <div class="landing-grid-two">
+        <div>
+          <h3 style="font-size: 1.25rem; margin-bottom: 1rem;">Modern Fitness Environment</h3>
+          <p style="color: var(--landing-text-2); margin-bottom: 1.5rem;">
+            State-of-the-art equipment, clean and spacious facilities, and a layout designed for serious training
+            — whether you're lifting heavy or just getting started.
+          </p>
+          <h3 style="font-size: 1.25rem; margin-bottom: 1rem;">Professional Trainers</h3>
+          <p style="color: var(--landing-text-2); margin-bottom: 1.5rem;">
+            Certified trainers are assigned to members based on goals and availability. They build your plan,
+            check your form, and keep you accountable.
+          </p>
+          <h3 style="font-size: 1.25rem; margin-bottom: 1rem;">Personalized Fitness Journeys</h3>
+          <p style="color: var(--landing-text-2); margin-bottom: 1.5rem;">
+            Every member gets a custom workout plan with exercises, sets, reps, and rest intervals — all tracked
+            digitally so you can see your progress over time.
+          </p>
+          <h3 style="font-size: 1.25rem; margin-bottom: 1rem;">Smart Membership Management</h3>
+          <p style="color: var(--landing-text-2); margin-bottom: 0;">
+            Digital membership tracking, QR-based attendance, automated expiry notifications, and flexible payment
+            options — all managed through the GYMORA system.
+          </p>
+        </div>
+        <div class="landing-about-image">
+          <div class="landing-about-image-card" style="height: 320px;">
+            <img src="{{ url_for('static', filename='landing/images/about-main.svg') }}" alt="Modern GYMORA training floor" loading="lazy">
+          </div>
+          <div class="landing-about-image-card landing-about-image-card-sm" style="height: 200px;">
+            <img src="{{ url_for('static', filename='landing/images/about-detail.svg') }}" alt="GYMORA kettlebells and Olympic weight plates" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding: 5rem 0; text-align: center;">
+    <div class="landing-container">
+      <h2 style="font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 1.5rem;">Ready to <strong>Start</strong>?</h2>
+      <p style="color: var(--landing-text-2); margin-bottom: 2rem; max-width: 500px; margin-left: auto; margin-right: auto;">
+        Join GYMORA today and take the first step toward your strongest self.
+      </p>
+      <a href="{{ url_for('auth.register') }}" class="landing-btn landing-btn-primary landing-btn-lg">Get Started</a>
+    </div>
+  </section>
+
+  <footer class="landing-footer">
+    <div class="landing-container">
+      <div class="landing-footer-grid">
+        <div class="landing-footer-brand">
+          <a href="/" class="landing-nav-logo">GYMORA</a>
+          <p class="landing-footer-text">Premium gym management and fitness experience.</p>
+        </div>
+        <div class="landing-footer-link-group">
+          <h4>Quick Links</h4>
+          <a href="{{ url_for('auth.login') }}">Member Login</a>
+          <a href="{{ url_for('auth.register') }}">Create Account</a>
+          <a href="/">Home</a>
+        </div>
+        <div class="landing-footer-link-group">
+          <h4>Support</h4>
+          <a href="#contact">Contact Us</a>
+        </div>
+      </div>
+      <div class="landing-footer-bottom">
+        <p>&copy; 2026 GYMORA. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='landing/js/landing.js') }}"></script>
+</body>
+</html>

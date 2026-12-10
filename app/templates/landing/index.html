@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="GYMORA - Premium Gym Management System. Build your stronger tomorrow with expert trainers, personalized workout plans, and smart membership management.">
+  <title>GYMORA | Build Your Stronger Tomorrow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='landing/css/landing.css') }}">
+</head>
+<body>
+
+  <!-- Skip to content -->
+  <a href="#main-content" class="landing-skip-link">Skip to content</a>
+
+  <!-- ======================== NAVIGATION ======================== -->
+  <nav class="landing-nav" id="landing-nav">
+    <div class="landing-nav-container">
+      <a href="/" class="landing-nav-logo">GYMORA</a>
+
+      <ul class="landing-nav-menu" id="landing-nav-menu">
+        <li><a href="#home" class="landing-nav-link">Home</a></li>
+        <li><a href="#about" class="landing-nav-link">About</a></li>
+        <li><a href="#features" class="landing-nav-link">Features</a></li>
+        <li><a href="#plans" class="landing-nav-link">Membership Plans</a></li>
+        <li><a href="#trainers" class="landing-nav-link">Trainers</a></li>
+        <li><a href="#experience" class="landing-nav-link">Experience</a></li>
+        <li><a href="#testimonials" class="landing-nav-link">Testimonials</a></li>
+        <li><a href="#contact" class="landing-nav-link">Contact</a></li>
+      </ul>
+
+      <div class="landing-nav-actions">
+        <a href="{{ url_for('auth.login') }}" class="landing-btn landing-btn-outline landing-btn-sm">Login</a>
+        <a href="{{ url_for('auth.register') }}" class="landing-btn landing-btn-primary landing-btn-sm">Get Started</a>
+      </div>
+
+      <button class="landing-nav-toggle" id="landing-nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span class="landing-nav-toggle-line"></span>
+        <span class="landing-nav-toggle-line"></span>
+        <span class="landing-nav-toggle-line"></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ======================== HERO ======================== -->
+  <section class="landing-hero" id="home" aria-labelledby="hero-heading">
+    <div class="landing-hero-bg"></div>
+    <div class="landing-hero-overlay"></div>
+    <div class="landing-hero-glow"></div>
+    <div class="landing-hero-content">
+      <span class="landing-hero-badge">Premium Gym Management</span>
+      <h1 class="landing-hero-title" id="hero-heading">Build Your <strong>Stronger Tomorrow.</strong></h1>
+      <p class="landing-hero-subtitle">
+        Transform your fitness journey with expert trainers, personalized workout plans, and smarter gym management.
+      </p>
+      <div class="landing-hero-actions">
+        <a href="#plans" class="landing-btn landing-btn-primary landing-btn-lg">Explore Membership</a>
+        <a href="{{ url_for('auth.register') }}" class="landing-btn landing-btn-outline landing-btn-lg">Join GYMORA</a>
+      </div>
+      <div class="landing-hero-stats">
+        <div class="landing-stat">
+          <span class="landing-stat-number">500+</span>
+          <span class="landing-stat-label">Active Members</span>
+        </div>
+        <div class="landing-stat">
+          <span class="landing-stat-number">25</span>
+          <span class="landing-stat-label">Expert Trainers</span>
+        </div>
+        <div class="landing-stat">
+          <span class="landing-stat-number">98%</span>
+          <span class="landing-stat-label">Member Retention</span>
+        </div>
+      </div>
+    </div>
+    <div class="landing-hero-visual">
+      <div class="landing-hero-image">
+        <img src="{{ url_for('static', filename='landing/images/hero.svg') }}" alt="GYMORA strength training equipment and performance tracking" loading="eager">
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== ABOUT ======================== -->
+  <section class="landing-about" id="about" aria-labelledby="about-heading">
+    <div class="landing-container">
+      <div class="landing-grid-two">
+        <div class="landing-about-text">
+          <span class="landing-section-tag">About GYMORA</span>
+          <h2 class="landing-section-title" id="about-heading">More Than a Gym. <strong>A Lifestyle.</strong></h2>
+          <p class="landing-section-lead">
+            GYMORA is built for people who take their fitness seriously. We combine a modern training environment
+            with professional coaching and smart membership management so you can focus on results, not paperwork.
+          </p>
+          <div class="landing-about-list">
+            <div class="landing-about-item">
+              <i class="bi bi-check-circle-fill landing-about-icon"></i>
+              <div>
+                <h3>Modern Fitness Environment</h3>
+                <p>State-of-the-art equipment and clean, spacious facilities designed for serious training.</p>
+              </div>
+            </div>
+            <div class="landing-about-item">
+              <i class="bi bi-person-badge-fill landing-about-icon"></i>
+              <div>
+                <h3>Professional Trainers</h3>
+                <p>Certified trainers assigned to guide your personal fitness journey every step of the way.</p>
+              </div>
+            </div>
+            <div class="landing-about-item">
+              <i class="bi bi-speedometer2 landing-about-icon"></i>
+              <div>
+                <h3>Personalized Fitness Journeys</h3>
+                <p>Custom workout plans tailored to your goals, with progress tracking built in.</p>
+              </div>
+            </div>
+            <div class="landing-about-item">
+              <i class="bi bi-cpu-fill landing-about-icon"></i>
+              <div>
+                <h3>Smart Membership Management</h3>
+                <p>Digital membership tracking, QR-based attendance, and automated expiry notifications.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="landing-about-image">
+          <div class="landing-about-image-card">
+            <img src="{{ url_for('static', filename='landing/images/about-main.svg') }}" alt="Modern GYMORA training floor" loading="lazy">
+          </div>
+          <div class="landing-about-image-card landing-about-image-card-sm">
+            <img src="{{ url_for('static', filename='landing/images/about-detail.svg') }}" alt="GYMORA kettlebells and Olympic weight plates" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== FEATURES ======================== -->
+  <section class="landing-features" id="features" aria-labelledby="features-heading">
+    <div class="landing-container">
+      <div class="landing-section-header">
+        <span class="landing-section-tag">Why Choose GYMORA</span>
+        <h2 class="landing-section-title" id="features-heading">Everything You Need to <strong>Transform</strong></h2>
+        <p class="landing-section-lead">Features built into every membership, designed around real gym workflows.</p>
+      </div>
+      <div class="landing-features-grid">
+        {% set features = [
+          ("Smart Membership Management", "Digital membership tracking with expiry monitoring and renewal alerts.", "bi-card-list"),
+          ("QR-Based Attendance", "Fast, secure check-in using rotatable QR tokens — no lost cards or manual logs.", "bi-qr-code"),
+          ("Personal Trainer Assignment", "Members are paired with certified trainers who build and oversee their plans.", "bi-person-badge"),
+          ("Personalized Workout Plans", "Custom exercise programs with sets, reps, rest intervals, and progress tracking.", "bi-journal-text"),
+          ("Equipment Maintenance Tracking", "Equipment status monitoring and maintenance reporting to keep the gym running.", "bi-tools"),
+          ("Membership Expiry Notifications", "Automated alerts when memberships are expiring or expired.", "bi-bell"),
+          ("Online and Desk Payment Options", "Record payments by UPI, cash, card, or bank transfer — verified by admins.", "bi-credit-card"),
+        ] %}
+        {% for title, desc, icon in features %}
+        <div class="landing-feature-card">
+          <div class="landing-feature-icon">
+            <i class="bi {{ icon }}"></i>
+          </div>
+          <h3 class="landing-feature-title">{{ title }}</h3>
+          <p class="landing-feature-text">{{ desc }}</p>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== MEMBERSHIP PLANS ======================== -->
+  <section class="landing-plans" id="plans" aria-labelledby="plans-heading">
+    <div class="landing-container">
+      <div class="landing-section-header">
+        <span class="landing-section-tag">Membership Plans</span>
+        <h2 class="landing-section-title" id="plans-heading">Choose Your <strong>Membership</strong></h2>
+        <p class="landing-section-lead">Flexible plans for every fitness journey. All plans include full gym access.</p>
+      </div>
+      <div class="landing-plans-grid">
+        {% if plans %}
+          {% for plan in plans %}
+          <div class="landing-plan-card{% if loop.index == 2 %} landing-plan-card--featured{% endif %}">
+            {% if loop.index == 2 %}
+              <span class="landing-plan-badge">Most Popular</span>
+            {% endif %}
+            <div class="landing-plan-header">
+              <h3 class="landing-plan-name">{{ plan.name }}</h3>
+              <span class="landing-plan-price">₹{{ "%.0f"|format(plan.price) }}</span>
+              <span class="landing-plan-duration">{{ plan.duration_days }} days</span>
+            </div>
+            <div class="landing-plan-body">
+              <p class="landing-plan-desc">{{ plan.description or "Professional gym membership with full facility access." }}</p>
+              <ul class="landing-plan-features">
+                {% for feature in (plan.features or "").splitlines() if feature.strip() %}
+                <li><i class="bi bi-check2"></i> {{ feature.strip() }}</li>
+                {% endfor %}
+              </ul>
+            </div>
+            <div class="landing-plan-footer">
+              <a href="{{ url_for('auth.register') }}" class="landing-btn landing-btn-primary landing-btn-block">Join Now</a>
+            </div>
+          </div>
+          {% endfor %}
+        {% else %}
+          <div class="landing-empty-state">
+            <i class="bi bi-inbox"></i>
+            <p>No membership plans configured yet. Contact the gym owner to set up plans.</p>
+            <a href="{{ url_for('auth.register') }}" class="landing-btn landing-btn-primary">Get Started</a>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== TRAINERS ======================== -->
+  <section class="landing-trainers" id="trainers" aria-labelledby="trainers-heading">
+    <div class="landing-container">
+      <div class="landing-section-header">
+        <span class="landing-section-tag">Meet the Team</span>
+        <h2 class="landing-section-title" id="trainers-heading">Expert <strong>Trainers</strong></h2>
+        <p class="landing-section-lead">Certified professionals dedicated to your success.</p>
+      </div>
+      <div class="landing-trainers-grid">
+        {% if trainers %}
+          {% for trainer in trainers %}
+          <div class="landing-trainer-card">
+            <div class="landing-trainer-image">
+              <img src="{{ url_for('static', filename='landing/images/trainer-default.svg') }}" alt="{{ trainer.user.name }}" loading="lazy">
+            </div>
+            <div class="landing-trainer-body">
+              <h3 class="landing-trainer-name">{{ trainer.user.name }}</h3>
+              <span class="landing-trainer-tag">{{ trainer.specialization or 'Personal Training' }}</span>
+              <p class="landing-trainer-bio">Helping members achieve their fitness goals with personalized coaching and accountability.</p>
+              <div class="landing-trainer-meta">
+                <span><i class="bi bi-clock"></i> {{ trainer.availability or 'Flexible hours' }}</span>
+                <span class="landing-trainer-status">{{ trainer.status }}</span>
+              </div>
+            </div>
+          </div>
+          {% endfor %}
+        {% else %}
+          <div class="landing-empty-state">
+            <i class="bi bi-people"></i>
+            <p>No active trainers listed yet. Apply to join the team.</p>
+            {% if trainers|length == 0 %}
+            <a href="{{ url_for('auth.trainer_register') }}" class="landing-btn landing-btn-primary">Apply as Trainer</a>
+            {% endif %}
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== EXPERIENCE ======================== -->
+  <section class="landing-experience" id="experience" aria-labelledby="experience-heading">
+    <div class="landing-container">
+      <div class="landing-section-header">
+        <span class="landing-section-tag">The GYMORA Experience</span>
+        <h2 class="landing-section-title" id="experience-heading">Train in a <strong>Premium Environment</strong></h2>
+      </div>
+      <div class="landing-experience-grid">
+        <div class="landing-experience-card">
+          <div class="landing-experience-image">
+            <img src="{{ url_for('static', filename='landing/images/exp-strength.svg') }}" alt="Strength training equipment" loading="lazy">
+          </div>
+          <div class="landing-experience-body">
+            <h3>Strength Training</h3>
+            <p>Full range of free weights, machines, and functional equipment for every level.</p>
+          </div>
+        </div>
+        <div class="landing-experience-card">
+          <div class="landing-experience-image landing-experience-image--alt">
+            <img src="{{ url_for('static', filename='landing/images/exp-cardio.svg') }}" alt="Cardio facilities and heart rate tracking" loading="lazy">
+          </div>
+          <div class="landing-experience-body">
+            <h3>Cardio Facilities</h3>
+            <p>Treadmills, rowers, bikes, and more for heart health and endurance training.</p>
+          </div>
+        </div>
+        <div class="landing-experience-card">
+          <div class="landing-experience-image">
+            <img src="{{ url_for('static', filename='landing/images/exp-personal.svg') }}" alt="Personalized workout plans" loading="lazy">
+          </div>
+          <div class="landing-experience-body">
+            <h3>Personal Training</h3>
+            <p>One-on-one coaching with certified trainers who design plans around your goals.</p>
+          </div>
+        </div>
+        <div class="landing-experience-card">
+          <div class="landing-experience-image landing-experience-image--alt">
+            <img src="{{ url_for('static', filename='landing/images/exp-lifestyle.svg') }}" alt="GYMORA fitness community" loading="lazy">
+          </div>
+          <div class="landing-experience-body">
+            <h3>Fitness Lifestyle</h3>
+            <p>A community that motivates, supports, and celebrates every milestone.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== TESTIMONIALS ======================== -->
+  <section class="landing-testimonials" id="testimonials" aria-labelledby="testimonials-heading">
+    <div class="landing-container">
+      <div class="landing-section-header landing-section-header--center">
+        <span class="landing-section-tag">Member Stories</span>
+        <h2 class="landing-section-title" id="testimonials-heading">Real <strong>Transformations</strong></h2>
+      </div>
+      <div class="landing-testimonials-content">
+        <div class="landing-testimonial-invite">
+          <div class="landing-testimonial-invite-card">
+            <h3>Share Your Fitness Journey</h3>
+            <p>We're proud of every member who walks through our doors. If you've trained at GYMORA, we'd love to feature your story.</p>
+            <a href="#contact" class="landing-btn landing-btn-outline">Tell Us Your Story</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== CONTACT ======================== -->
+  <section class="landing-contact" id="contact" aria-labelledby="contact-heading">
+    <div class="landing-container">
+      <div class="landing-contact-grid">
+        <div class="landing-contact-info">
+          <span class="landing-section-tag">Get in Touch</span>
+          <h2 class="landing-section-title" id="contact-heading">Visit <strong>GYMORA</strong></h2>
+          <div class="landing-contact-item">
+            <i class="bi bi-geo-alt-fill"></i>
+            <div>
+              <h3>Location</h3>
+              <p>GYMORA Fitness Center<br>Contact the front desk for address details.</p>
+            </div>
+          </div>
+          <div class="landing-contact-item">
+            <i class="bi bi-phone-fill"></i>
+            <div>
+              <h3>Phone</h3>
+              <p>Call the gym during operating hours.</p>
+            </div>
+          </div>
+          <div class="landing-contact-item">
+            <i class="bi bi-envelope-fill"></i>
+            <div>
+              <h3>Email</h3>
+              <p>reach out via the contact form below.</p>
+            </div>
+          </div>
+          <div class="landing-social">
+            <a href="#" class="landing-social-link" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="landing-social-link" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+          </div>
+        </div>
+        <div class="landing-contact-form">
+          <div class="landing-card landing-card--contact">
+            <form class="landing-form" id="landing-contact-form" action="{{ url_for('landing.contact') }}" method="post" novalidate>
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <div class="landing-form-row">
+                <div class="landing-form-group">
+                  <label for="contact-name">Full Name</label>
+                  <input type="text" id="contact-name" name="name" required placeholder="John Doe">
+                </div>
+                <div class="landing-form-group">
+                  <label for="contact-email">Email</label>
+                  <input type="email" id="contact-email" name="email" required placeholder="you@example.com">
+                </div>
+              </div>
+              <div class="landing-form-group">
+                <label for="contact-message">Message</label>
+                <textarea id="contact-message" name="message" rows="5" required placeholder="How can we help you?"></textarea>
+              </div>
+              <button type="submit" class="landing-btn landing-btn-primary landing-btn-block">Send Message</button>
+              <p class="landing-form-note" id="landing-contact-status" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== FOOTER ======================== -->
+  <footer class="landing-footer">
+    <div class="landing-container">
+      <div class="landing-footer-grid">
+        <div class="landing-footer-brand">
+          <a href="/" class="landing-nav-logo">GYMORA</a>
+          <p class="landing-footer-text">Premium gym management and fitness experience. Build your stronger tomorrow.</p>
+        </div>
+        <div class="landing-footer-links">
+          <div class="landing-footer-link-group">
+            <h4>Platform</h4>
+            <a href="{{ url_for('auth.login') }}">Member Login</a>
+            <a href="{{ url_for('auth.register') }}">Create Account</a>
+            <a href="{{ url_for('auth.trainer_register') }}">Trainer Application</a>
+          </div>
+          <div class="landing-footer-link-group">
+            <h4>Explore</h4>
+            <a href="#about">About</a>
+            <a href="#features">Features</a>
+            <a href="#plans">Membership Plans</a>
+            <a href="#trainers">Trainers</a>
+          </div>
+          <div class="landing-footer-link-group">
+            <h4>Support</h4>
+            <a href="#contact">Contact Us</a>
+            <a href="#testimonials">Member Stories</a>
+          </div>
+        </div>
+      </div>
+      <div class="landing-footer-bottom">
+        <p>&copy; 2026 GYMORA. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='landing/js/landing.js') }}"></script>
+</body>
+</html>

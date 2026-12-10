@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="GYMORA Trainers">
+  <title>Trainers | GYMORA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='landing/css/landing.css') }}">
+</head>
+<body>
+
+  <a href="#main-content" class="landing-skip-link">Skip to content</a>
+
+  <nav class="landing-nav" id="landing-nav">
+    <div class="landing-nav-container">
+      <a href="/" class="landing-nav-logo">GYMORA</a>
+      <ul class="landing-nav-menu" id="landing-nav-menu">
+        <li><a href="/" class="landing-nav-link">Home</a></li>
+        <li><a href="#about" class="landing-nav-link">About</a></li>
+        <li><a href="#features" class="landing-nav-link">Features</a></li>
+        <li><a href="#plans" class="landing-nav-link">Membership Plans</a></li>
+        <li><a href="#contact" class="landing-nav-link">Contact</a></li>
+      </ul>
+      <div class="landing-nav-actions">
+        <a href="{{ url_for('auth.login') }}" class="landing-btn landing-btn-outline landing-btn-sm">Login</a>
+        <a href="{{ url_for('auth.register') }}" class="landing-btn landing-btn-primary landing-btn-sm">Get Started</a>
+        {% if url_for('auth.trainer_register') %}
+        <a href="{{ url_for('auth.trainer_register') }}" class="landing-btn landing-btn-outline landing-btn-sm" style="margin-left: 0.75rem;">Apply as Trainer</a>
+        {% endif %}
+      </div>
+      <button class="landing-nav-toggle" id="landing-nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span class="landing-nav-toggle-line"></span>
+        <span class="landing-nav-toggle-line"></span>
+        <span class="landing-nav-toggle-line"></span>
+      </button>
+    </div>
+  </nav>
+
+  <section class="landing-trainers" id="trainers" style="padding: 5rem 0;">
+    <div class="landing-container">
+      <div class="landing-section-header">
+        <span class="landing-section-tag">Meet the Team</span>
+        <h2 class="landing-section-title">Expert <strong>Trainers</strong></h2>
+        <p class="landing-section-lead">Certified professionals dedicated to your success.</p>
+      </div>
+      <div class="landing-trainers-grid">
+        {% if trainers %}
+          {% for trainer in trainers %}
+          <div class="landing-trainer-card">
+            <div class="landing-trainer-image">
+              <img src="{{ url_for('static', filename='landing/images/trainer-default.svg') }}" alt="{{ trainer.user.name }}" loading="lazy">
+            </div>
+            <div class="landing-trainer-body">
+              <h3 class="landing-trainer-name">{{ trainer.user.name }}</h3>
+              <span class="landing-trainer-tag">{{ trainer.specialization or 'Personal Training' }}</span>
+              <p class="landing-trainer-bio">Helping members achieve their fitness goals with personalized coaching and accountability.</p>
+              <div class="landing-trainer-meta">
+                <span><i class="bi bi-clock"></i> {{ trainer.availability or 'Flexible hours' }}</span>
+                <span class="landing-trainer-status">{{ trainer.status }}</span>
+              </div>
+            </div>
+          </div>
+          {% endfor %}
+        {% else %}
+          <div class="landing-empty-state">
+            <i class="bi bi-people"></i>
+            <p>No active trainers listed yet.</p>
+            <a href="{{ url_for('auth.trainer_register') }}" class="landing-btn landing-btn-primary">Apply as Trainer</a>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+
+  <footer class="landing-footer">
+    <div class="landing-container">
+      <div class="landing-footer-bottom" style="text-align: center;">
+        <p>&copy; 2026 GYMORA. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='landing/js/landing.js') }}"></script>
+</body>
+</html>

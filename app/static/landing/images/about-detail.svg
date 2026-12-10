@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#131518"/>
+      <stop offset="100%" stop-color="#1b1e24"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="360" fill="url(#bg)"/>
+  <!-- Kettlebell -->
+  <g transform="translate(180, 75)">
+    <path d="M55 70 C55 25, 135 25, 135 70" stroke="#b8e62d" stroke-width="14" stroke-linecap="round" fill="none"/>
+    <circle cx="95" cy="145" r="72" fill="#22262e" stroke="#363b47" stroke-width="3"/>
+    <circle cx="95" cy="145" r="32" fill="#17191e" stroke="#b8e62d" stroke-opacity="0.45" stroke-width="2"/>
+  </g>
+  <!-- Weight plates -->
+  <g transform="translate(470, 65)">
+    <circle cx="115" cy="115" r="98" fill="#1e222a" stroke="#343945" stroke-width="4"/>
+    <circle cx="115" cy="115" r="72" fill="#16191f" stroke="#b8e62d" stroke-opacity="0.6" stroke-width="3"/>
+    <circle cx="115" cy="115" r="24" fill="#0f1115" stroke="#454b59" stroke-width="3"/>
+  </g>
+</svg>
